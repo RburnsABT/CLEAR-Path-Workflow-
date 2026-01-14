@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcified Coronary Lesion Decision Pathway</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9fafb; margin: 0; padding: 0; }
+    header { background: #1f2937; color: #fff; padding: 16px; text-align: center; }
+    .container { max-width: 900px; margin: 20px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; }
+    label { font-weight: bold; display: block; margin-top: 12px; }
+    select { width: 100%; padding: 8px; margin-top: 4px; }
+    .btn { margin-top: 16px; padding: 10px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .result { margin-top: 20px; padding: 12px; background: #f3f4f6; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Calcified Coronary Lesion Decision Pathway</h1>
+    <p>Educational demo only — not for clinical use</p>
+  </header>
+  <div class="container">
+    <h2>Lesion Classification</h2>
+    <label for="classification">Select lesion type:</label>
+    <select id="classification">
+      <option value="moderate">Moderate Calcification</option>
+      <option value="severe">Severe Calcification</option>
+      <option value="nodular">Nodular Calcification</option>
+      <option value="cto">Chronic Total Occlusion (CTO) with Calcium</option>
+    </select>
+
+    <button class="btn" onclick="showRecommendation()">Show Recommendation</button>
+
+    <div class="result" id="result" style="display:none"></div>
+  </div>
+
+  <script>
+    function showRecommendation(){
+      const type = document.getElementById('classification').value;
+      let recommendation = '';
+      if(type === 'moderate'){
+        recommendation = 'Moderate calcification: Consider high-pressure NC balloon, cutting/scoring balloon; intravascular imaging recommended.';
+      } else if(type === 'severe'){
+        recommendation = 'Severe calcification: Imaging-guided strategy; RA or OA for superficial calcium; IVL for deep calcium; possible combination approach.';
+      } else if(type === 'nodular'){
+        recommendation = 'Nodular calcification: RA or OA often preferred; IVL may be adjunctive; confirm with IVUS/OCT.';
+      } else if(type === 'cto'){
+        recommendation = 'CTO with calcium: Use dedicated CTO crossing techniques; if heavy calcium present, RA or IVL may be needed after wire crossing; imaging essential.';
+      }
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = '<strong>Recommendation:</strong> ' + recommendation;
+    }
+  </script>
+</body>
+</html>
